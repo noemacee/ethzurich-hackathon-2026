@@ -59,7 +59,7 @@ export default function Hero() {
         .hero__video-container {
           position: relative;
           width: 100%;
-          height: calc(100vh - 100px);
+          height: calc(100vh - 183px);
           min-height: 400px;
         }
 
