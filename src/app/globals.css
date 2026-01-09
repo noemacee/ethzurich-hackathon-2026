@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
+/* Fonts */
+@font-face {
+  font-family: 'Formular';
+  src: url('/fonts/Formular-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Chaney';
+  src: url('/fonts/chaney-ultraextended-webfont.woff2') format('woff2'),
+       url('/fonts/CHANEY-UltraExtended.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Hacker color scheme */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #00ff00;
+
+  --neon-green: #00ff00;
+  --neon-green-dim: #00cc00;
+  --neon-green-glow: rgba(0, 255, 0, 0.5);
+
+  --black: #000000;
+  --black-light: #0a0a0a;
+  --black-lighter: #111111;
+
+  --white: #ffffff;
+  --gray: #333333;
+
+  --accent-primary: #00ff00;
+  --accent-secondary: #00cc00;
+
+  --font-formular: 'Formular', Helvetica, sans-serif;
+  --font-chaney: 'Chaney', Helvetica, sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-neon-green: var(--neon-green);
+  --color-neon-green-dim: var(--neon-green-dim);
+  --color-black: var(--black);
+  --color-black-light: var(--black-light);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-formular);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Marquee animation */
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+/* Neon glow effect */
+.neon-glow {
+  text-shadow:
+    0 0 5px var(--neon-green),
+    0 0 10px var(--neon-green),
+    0 0 20px var(--neon-green),
+    0 0 40px var(--neon-green-dim);
+}
+
+.neon-border {
+  box-shadow:
+    0 0 5px var(--neon-green),
+    0 0 10px var(--neon-green),
+    inset 0 0 5px var(--neon-green);
 }
